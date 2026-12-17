@@ -1,0 +1,10 @@
+{
+  "name": "RLP Agro — Gestão Rural & Cafeicultura",
+  "short_name": "RLP Agro",
+  "description": "Sistema de gestão financeira, produtiva e administrativa para propriedades cafeeiras.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#F5F7F5",
+  "theme_color": "#183D2B",
+  "lang": "pt-BR"
+}

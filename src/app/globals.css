@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F5F7F5;
+  --bg-surface: #FFFFFF;
+  --forest-dark: #183D2B;
+  --forest-primary: #287A4B;
+  --forest-light: #E8F2EA;
+  --text-primary: #14241B;
+  --text-secondary: #747D76;
+  --border-subtle: #DCE4DE;
+  --coffee-accent: #6B4423;
+  --coffee-tint: #F6F1EB;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-primary);
+  --color-forest-dark: #183D2B;
+  --color-forest: #287A4B;
+  --color-forest-light: #E8F2EA;
+  --color-muted-text: #747D76;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
