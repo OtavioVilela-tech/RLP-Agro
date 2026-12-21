@@ -12,10 +12,10 @@ export function BrandLogo({
     <div className="flex items-center gap-2.5">
       <div
         className={cn(
-          "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border",
+          "flex h-9 w-9 shrink-0 items-center justify-center rounded-card border",
           light
             ? "bg-white/10 border-white/15 text-white"
-            : "bg-[#183D2B] border-[#183D2B] text-white"
+            : "bg-brand-strong border-brand-strong text-white"
         )}
       >
         <svg
@@ -39,15 +39,15 @@ export function BrandLogo({
           <span
             className={cn(
               "text-base font-bold leading-none tracking-tight",
-              light ? "text-white" : "text-[#183D2B]"
+              light ? "text-white" : "text-brand-strong"
             )}
           >
             RLP Agro
           </span>
           <span
             className={cn(
-              "text-[11px] font-medium mt-0.5 tracking-wide uppercase",
-              light ? "text-[#E8F2EA]/75" : "text-[#747D76]"
+              "text-caption font-medium mt-0.5 tracking-wide uppercase",
+              light ? "text-brand-soft/75" : "text-ink-muted"
             )}
           >
             Gestão Cafeeira

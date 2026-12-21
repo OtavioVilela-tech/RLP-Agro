@@ -1,35 +1,211 @@
 @import "tailwindcss";
 
-:root {
-  --bg-canvas: #F5F7F5;
-  --bg-surface: #FFFFFF;
-  --forest-dark: #183D2B;
-  --forest-primary: #287A4B;
-  --forest-light: #E8F2EA;
-  --text-primary: #14241B;
-  --text-secondary: #747D76;
-  --border-subtle: #DCE4DE;
-  --coffee-accent: #6B4423;
-  --coffee-tint: #F6F1EB;
+/*
+ * RLP Agro — tokens do design system.
+ * Fonte única dos valores. A página do design system (artifact) espelha estes
+ * mesmos nomes e valores: mudou aqui, mude lá (e vice-versa).
+ *
+ * Tema claro é o padrão (leitura no sol). O escuro é opt-in via
+ * <html data-theme="dark">.
+ */
+:root,
+[data-theme="light"] {
+  /* Superfícies */
+  --canvas: #f5f7f5;
+  --surface: #ffffff;
+  --surface-sunken: #eef2ef;
+
+  /* Texto */
+  --ink: #14241b;
+  --ink-muted: #56615a;
+
+  /* Linhas */
+  --line: #dce4de;
+  --line-strong: #7e8a82;
+
+  /* Marca */
+  --brand: #287a4b;
+  --brand-strong: #183d2b;
+  --brand-soft: #e8f2ea;
+  --on-brand: #ffffff;
+  --coffee: #6b4423;
+  --coffee-soft: #f6f1eb;
+
+  /* Status (reservados: sempre com ícone + palavra/sinal) */
+  --profit: #1e8a4c;
+  --profit-ink: #176b3b;
+  --profit-bg: #e6f3ea;
+  --warn: #c27c00;
+  --warn-ink: #7a4a00;
+  --warn-bg: #fff3d6;
+  --loss: #c62828;
+  --loss-ink: #a51d1d;
+  --loss-bg: #fdecea;
+  --on-loss: #ffffff;
+  --neutral-mark: #8a948e;
+
+  /* Gráficos (ordem fixa, nunca ciclar) */
+  --chart-1: #9c5a1a;
+  --chart-2: #2f6db5;
+  --chart-3: #b8407a;
+  --chart-4: #b57a00;
+
+  /* Menu lateral (sempre escuro, texto branco) */
+  --nav: #183d2b;
+  --nav-raised: #122f21;
+  --nav-muted: #b9d3c2;
+
+  --focus-ring: #287a4b;
+
+  --shadow-card: 0 1px 2px rgba(20, 36, 27, 0.06), 0 1px 3px rgba(20, 36, 27, 0.04);
+  --shadow-float: 0 6px 20px rgba(20, 36, 27, 0.18);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --canvas: #0f1712;
+  --surface: #16211a;
+  --surface-sunken: #1c2a21;
+
+  --ink: #e8efea;
+  --ink-muted: #a3b1a8;
+
+  --line: #2a3a30;
+  --line-strong: #5e6f64;
+
+  --brand: #3fb36b;
+  --brand-strong: #8fd3a8;
+  --brand-soft: #1b3326;
+  --on-brand: #0f1712;
+  --coffee: #d09a63;
+  --coffee-soft: #2a2018;
+
+  --profit: #3fb36b;
+  --profit-ink: #6fd396;
+  --profit-bg: #173323;
+  --warn: #e0a030;
+  --warn-ink: #f0c060;
+  --warn-bg: #3a2c10;
+  --loss: #e5534b;
+  --loss-ink: #ff8a80;
+  --loss-bg: #3b1716;
+  --on-loss: #0f1712;
+  --neutral-mark: #7d8a82;
+
+  --chart-1: #c8803f;
+  --chart-2: #5a95dc;
+  --chart-3: #d9659b;
+  --chart-4: #c08a17;
+
+  --nav: #122019;
+  --nav-raised: #0c1611;
+  --nav-muted: #a9c4b3;
+
+  --focus-ring: #6fd396;
+
+  --shadow-card: none;
+  --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--bg-canvas);
-  --color-foreground: var(--text-primary);
-  --color-forest-dark: #183D2B;
-  --color-forest: #287A4B;
-  --color-forest-light: #E8F2EA;
-  --color-muted-text: #747D76;
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-coffee: var(--coffee);
+  --color-coffee-soft: var(--coffee-soft);
+  --color-profit: var(--profit);
+  --color-profit-ink: var(--profit-ink);
+  --color-profit-bg: var(--profit-bg);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-bg: var(--warn-bg);
+  --color-loss: var(--loss);
+  --color-loss-ink: var(--loss-ink);
+  --color-loss-bg: var(--loss-bg);
+  --color-on-loss: var(--on-loss);
+  --color-neutral-mark: var(--neutral-mark);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-focus-ring: var(--focus-ring);
+  --color-nav: var(--nav);
+  --color-nav-raised: var(--nav-raised);
+  --color-nav-muted: var(--nav-muted);
+
+  /* Nomes antigos, mantidos para não quebrar telas existentes */
+  --color-forest-dark: var(--brand-strong);
+  --color-forest: var(--brand);
+  --color-forest-light: var(--brand-soft);
+  --color-muted-text: var(--ink-muted);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+
+  /* Raios: controles 10, cartões 16, folhas/modais 24 */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-sheet: 24px;
+
+  /* Escala de texto (mínimo de leitura: 16px) */
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-title: 1.125rem;
+  --text-title--line-height: 1.5rem;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.75rem;
+  --text-page: 1.5rem;
+  --text-page--line-height: 2rem;
+  --text-hero: 2rem;
+  --text-hero--line-height: 2.25rem;
+
+  /* Alturas de toque */
+  --spacing-touch: 48px;
+  --spacing-touch-lg: 56px;
+
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
+  background-color: var(--canvas);
+  color: var(--ink);
   font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Anel de foco visível em tudo que é clicável (teclado). */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -30,8 +30,8 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F7F5]">
-      <header className="border-b border-[#DCE4DE] bg-white">
+    <div className="min-h-screen flex flex-col bg-canvas">
+      <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <BrandLogo />
           <div className="flex items-center gap-3">
@@ -51,10 +51,10 @@ export default async function HomePage() {
       </header>
 
       <main className="flex-1">
-        <section className="bg-[#183D2B] text-white">
+        <section className="bg-brand-strong text-white">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
             <div className="max-w-3xl space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#E8F2EA]">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-caption font-semibold text-brand-soft">
                 <Sprout className="h-3.5 w-3.5" />
                 Gestão Rural Especializada em Cafeicultura
               </div>
@@ -62,7 +62,7 @@ export default async function HomePage() {
                 Controle total da sua fazenda de café, do talhão à saca
                 beneficiada.
               </h1>
-              <p className="text-base sm:text-lg text-[#E8F2EA]/85 leading-relaxed">
+              <p className="text-base sm:text-lg text-brand-soft/85 leading-relaxed">
                 Acompanhe áreas produtivas, talhões, safras, custos
                 operacionais, estoque de insumos e permissões da sua equipe em
                 um painel simples e preparado para o campo.
@@ -71,7 +71,7 @@ export default async function HomePage() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-[#287A4B] hover:bg-[#236b42] text-white"
+                  className="bg-brand hover:bg-brand-strong text-on-brand"
                 >
                   <Link href={configured ? "/cadastro" : "/setup"}>
                     {configured
@@ -119,29 +119,29 @@ export default async function HomePage() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-[#DCE4DE] bg-white p-5 shadow-xs"
+                className="rounded-card border border-line bg-surface p-5 shadow-xs"
               >
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[#E8F2EA] text-[#287A4B]">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-brand">
                   <item.icon className="h-5 w-5" />
                 </div>
-                <h2 className="text-base font-semibold text-[#183D2B]">
+                <h2 className="text-base font-semibold text-brand-strong">
                   {item.title}
                 </h2>
-                <p className="mt-1.5 text-sm text-[#747D76] leading-relaxed">
+                <p className="mt-1.5 text-body text-ink-muted leading-relaxed">
                   {item.desc}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 rounded-xl border border-[#DCE4DE] bg-white p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="mt-8 rounded-card border border-line bg-surface p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="h-5 w-5 text-[#287A4B] shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-5 w-5 text-brand shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-[#183D2B]">
+                <p className="text-body font-semibold text-brand-strong">
                   Fase 1 ativa: Autenticação, Propriedade, Talhões e Equipe
                 </p>
-                <p className="text-xs text-[#747D76]">
+                <p className="text-caption text-ink-muted">
                   Arquitetura modular e banco de dados PostgreSQL já preparados
                   para Safras, Financeiro, Custos, Estoque e Relatórios.
                 </p>
@@ -149,7 +149,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/setup"
-              className="text-xs font-semibold text-[#287A4B] hover:underline shrink-0"
+              className="text-caption font-semibold text-brand hover:underline shrink-0"
             >
               Ver guia de configuração →
             </Link>

@@ -209,10 +209,10 @@ export function TeamClient({
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#183D2B]">
+          <h1 className="text-page font-bold text-ink">
             Funcionários e equipe
           </h1>
-          <p className="text-sm text-[#747D76]">
+          <p className="text-body text-ink-muted">
             Gerencie perfis de acesso, permissões financeiras e histórico de
             operações da propriedade.
           </p>
@@ -231,14 +231,14 @@ export function TeamClient({
         {(["owner", "admin", "employee"] as const).map((roleKey) => (
           <Card key={roleKey}>
             <CardContent className="p-4 flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E8F2EA] text-[#287A4B]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
                 <Shield className="h-4 w-4" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#183D2B]">
+                <p className="text-body font-semibold text-brand-strong">
                   {ROLE_LABELS[roleKey]}
                 </p>
-                <p className="text-xs text-[#747D76] mt-0.5 leading-relaxed">
+                <p className="text-caption text-ink-muted mt-0.5 leading-relaxed">
                   {ROLE_DESCRIPTIONS[roleKey]}
                 </p>
               </div>
@@ -251,7 +251,7 @@ export function TeamClient({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Users className="h-5 w-5 text-[#287A4B]" />
+            <Users className="h-5 w-5 text-brand" />
             Equipe da propriedade ({members.length})
           </CardTitle>
           <CardDescription>
@@ -261,9 +261,9 @@ export function TeamClient({
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-left text-body">
               <thead>
-                <tr className="border-b border-[#DCE4DE] text-xs font-semibold uppercase tracking-wide text-[#747D76]">
+                <tr className="border-b border-line text-caption font-semibold uppercase tracking-wide text-ink-muted">
                   <th className="py-3 pr-4">Membro</th>
                   <th className="py-3 pr-4">Perfil</th>
                   <th className="py-3 pr-4 hidden md:table-cell">
@@ -273,7 +273,7 @@ export function TeamClient({
                   {canManageTeam && <th className="py-3 text-right">Ações</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE4DE]/60">
+              <tbody className="divide-y divide-line/60">
                 {members.map((member) => {
                   const hasFinancialAccess =
                     member.role === "owner" ||
@@ -281,17 +281,17 @@ export function TeamClient({
                     member.permissions.manage_financial;
 
                   return (
-                    <tr key={member.id} className="hover:bg-[#F5F7F5]/80">
+                    <tr key={member.id} className="hover:bg-canvas/80">
                       <td className="py-3.5 pr-4">
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-[#183D2B]">
+                          <span className="font-semibold text-brand-strong">
                             {member.profile?.full_name ?? "Usuário"}
                           </span>
                           {member.user_id === currentUserId && (
                             <Badge variant="default">Você</Badge>
                           )}
                         </div>
-                        <p className="text-xs text-[#747D76]">
+                        <p className="text-caption text-ink-muted">
                           {member.profile?.email ?? "—"}
                         </p>
                       </td>
@@ -308,14 +308,14 @@ export function TeamClient({
                           {ROLE_LABELS[member.role]}
                         </Badge>
                       </td>
-                      <td className="py-3.5 pr-4 hidden md:table-cell text-xs">
+                      <td className="py-3.5 pr-4 hidden md:table-cell text-caption">
                         {hasFinancialAccess ? (
-                          <span className="inline-flex items-center gap-1 text-[#287A4B] font-medium">
+                          <span className="inline-flex items-center gap-1 text-brand font-medium">
                             <UserCheck className="h-3.5 w-3.5" />
                             Autorizado
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[#747D76]">
+                          <span className="inline-flex items-center gap-1 text-ink-muted">
                             <ShieldAlert className="h-3.5 w-3.5" />
                             Restrito
                           </span>
@@ -333,7 +333,7 @@ export function TeamClient({
                       {canManageTeam && (
                         <td className="py-3.5 text-right">
                           {member.role === "owner" ? (
-                            <span className="text-xs text-[#747D76]">
+                            <span className="text-caption text-ink-muted">
                               Acesso integral
                             </span>
                           ) : (
@@ -371,13 +371,13 @@ export function TeamClient({
             {invitations.map((inv) => (
               <div
                 key={inv.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-[#DCE4DE] bg-[#F5F7F5] px-4 py-3"
+                className="flex items-center justify-between gap-3 rounded-card border border-line bg-canvas px-4 py-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#183D2B] truncate">
+                  <p className="text-body font-semibold text-brand-strong truncate">
                     {inv.full_name ? `${inv.full_name} (${inv.email})` : inv.email}
                   </p>
-                  <p className="text-xs text-[#747D76]">
+                  <p className="text-caption text-ink-muted">
                     Perfil previsto: {ROLE_LABELS[inv.role]} • Enviado em{" "}
                     {formatDateTimeBR(inv.created_at)}
                   </p>
@@ -402,7 +402,7 @@ export function TeamClient({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <History className="h-5 w-5 text-[#287A4B]" />
+              <History className="h-5 w-5 text-brand" />
               Histórico de ações
             </CardTitle>
             <CardDescription>
@@ -412,33 +412,33 @@ export function TeamClient({
           </CardHeader>
           <CardContent>
             {auditLogs.length === 0 ? (
-              <p className="text-sm text-[#747D76]">
+              <p className="text-body text-ink-muted">
                 Nenhuma ação registrada ainda nesta propriedade.
               </p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-sm">
+                <table className="w-full text-left text-caption sm:text-body">
                   <thead>
-                    <tr className="border-b border-[#DCE4DE] text-xs font-semibold uppercase tracking-wide text-[#747D76]">
+                    <tr className="border-b border-line text-caption font-semibold uppercase tracking-wide text-ink-muted">
                       <th className="py-2.5 pr-4">Data / Hora</th>
                       <th className="py-2.5 pr-4">Responsável</th>
                       <th className="py-2.5 pr-4">Operação</th>
                       <th className="py-2.5">Módulo</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DCE4DE]/60">
+                  <tbody className="divide-y divide-line/60">
                     {auditLogs.map((log) => (
                       <tr key={log.id}>
-                        <td className="py-2.5 pr-4 font-mono text-xs text-[#747D76] whitespace-nowrap">
+                        <td className="py-2.5 pr-4 font-mono text-caption text-ink-muted whitespace-nowrap">
                           {formatDateTimeBR(log.created_at)}
                         </td>
-                        <td className="py-2.5 pr-4 font-medium text-[#183D2B]">
+                        <td className="py-2.5 pr-4 font-medium text-brand-strong">
                           {log.actor?.full_name ?? "Sistema"}
                         </td>
-                        <td className="py-2.5 pr-4 text-[#14241B]">
+                        <td className="py-2.5 pr-4 text-ink">
                           {AUDIT_ACTION_LABELS[log.action] ?? log.action}
                         </td>
-                        <td className="py-2.5 font-mono text-xs text-[#747D76]">
+                        <td className="py-2.5 font-mono text-caption text-ink-muted">
                           {log.table_name}
                         </td>
                       </tr>
@@ -501,8 +501,8 @@ export function TeamClient({
               </Select>
             </div>
 
-            <div className="space-y-2 rounded-xl border border-[#DCE4DE] bg-[#F5F7F5] p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#183D2B]">
+            <div className="space-y-2 rounded-card border border-line bg-canvas p-4">
+              <p className="text-caption font-semibold uppercase tracking-wide text-brand-strong">
                 Permissões personalizadas
               </p>
               <div className="grid gap-2.5 sm:grid-cols-2">
@@ -511,18 +511,18 @@ export function TeamClient({
                   return (
                     <div
                       key={key}
-                      className="flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 border border-[#DCE4DE]/70"
+                      className="flex items-center justify-between gap-2 rounded-lg bg-surface px-3 py-2 border border-line/70"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#183D2B] flex items-center gap-1.5">
+                        <p className="text-caption font-semibold text-brand-strong flex items-center gap-1.5">
                           {meta.label}
                           {meta.sensitive && (
-                            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] text-amber-800">
+                            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-caption text-amber-800">
                               Sensível
                             </span>
                           )}
                         </p>
-                        <p className="text-[11px] text-[#747D76] truncate">
+                        <p className="text-caption text-ink-muted truncate">
                           {meta.description}
                         </p>
                       </div>
@@ -611,8 +611,8 @@ export function TeamClient({
                   </div>
                 </div>
 
-                <div className="space-y-2 rounded-xl border border-[#DCE4DE] bg-[#F5F7F5] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#183D2B]">
+                <div className="space-y-2 rounded-card border border-line bg-canvas p-4">
+                  <p className="text-caption font-semibold uppercase tracking-wide text-brand-strong">
                     Controle granular de módulos
                   </p>
                   <div className="grid gap-2.5 sm:grid-cols-2">
@@ -621,18 +621,18 @@ export function TeamClient({
                       return (
                         <div
                           key={key}
-                          className="flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 border border-[#DCE4DE]/70"
+                          className="flex items-center justify-between gap-2 rounded-lg bg-surface px-3 py-2 border border-line/70"
                         >
                           <div className="min-w-0">
-                            <p className="text-xs font-semibold text-[#183D2B] flex items-center gap-1.5">
+                            <p className="text-caption font-semibold text-brand-strong flex items-center gap-1.5">
                               {meta.label}
                               {meta.sensitive && (
-                                <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] text-amber-800">
+                                <span className="rounded bg-amber-100 px-1.5 py-0.5 text-caption text-amber-800">
                                   Sensível
                                 </span>
                               )}
                             </p>
-                            <p className="text-[11px] text-[#747D76] truncate">
+                            <p className="text-caption text-ink-muted truncate">
                               {meta.description}
                             </p>
                           </div>

@@ -34,10 +34,10 @@ export function PhaseModulePreview({
             </Badge>
             <Badge variant="default">Estrutura do banco pronta</Badge>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#183D2B]">
+          <h1 className="text-page font-bold text-ink">
             {title}
           </h1>
-          <p className="text-sm text-[#747D76] mt-1">{subtitle}</p>
+          <p className="text-body text-ink-muted mt-1">{subtitle}</p>
         </div>
         <Button asChild variant="outline">
           <Link href="/propriedade">
@@ -59,9 +59,9 @@ export function PhaseModulePreview({
             {features.map((item) => (
               <div
                 key={item}
-                className="flex items-start gap-2.5 rounded-lg bg-[#F5F7F5] px-3 py-2.5 text-sm text-[#14241B]"
+                className="flex items-start gap-2.5 rounded-lg bg-canvas px-3 py-2.5 text-body text-ink"
               >
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#287A4B] mt-0.5" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-brand mt-0.5" />
                 <span>{item}</span>
               </div>
             ))}
@@ -81,13 +81,13 @@ export function PhaseModulePreview({
               {tablesReady.map((table) => (
                 <code
                   key={table}
-                  className="rounded-md border border-[#DCE4DE] bg-[#E8F2EA]/60 px-2.5 py-1 font-mono text-xs font-medium text-[#183D2B]"
+                  className="rounded-md border border-line bg-brand-soft/60 px-2.5 py-1 font-mono text-caption font-medium text-brand-strong"
                 >
                   {table}
                 </code>
               ))}
             </div>
-            <p className="text-xs text-[#747D76] leading-relaxed">
+            <p className="text-caption text-ink-muted leading-relaxed">
               Na Fase 1 você já pode cadastrar sua propriedade, configurar os
               talhões da lavoura e definir permissões da equipe — dados que serão
               usados diretamente por este módulo nas próximas etapas.

@@ -11,10 +11,10 @@ export function AccessRestrictedCard({ moduleName }: { moduleName: string }) {
           <ShieldAlert className="h-6 w-6" />
         </div>
         <div className="space-y-1">
-          <h1 className="text-lg font-bold text-[#183D2B]">
+          <h1 className="text-heading font-bold text-ink">
             Acesso restrito a {moduleName}
           </h1>
-          <p className="text-sm text-[#747D76]">
+          <p className="text-body text-ink-muted">
             Seu perfil atual não possui permissão para visualizar este módulo.
             Solicite ao proprietário da fazenda caso precise de acesso.
           </p>

@@ -32,14 +32,14 @@ export default async function OnboardingPage({
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-center bg-[#F5F7F5] px-4 py-10">
+    <div className="min-h-screen flex flex-col justify-center bg-canvas px-4 py-10">
       <div className="mx-auto w-full max-w-xl space-y-6">
         <div className="flex items-center justify-between">
           <BrandLogo />
           {hasFarms && (
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#287A4B] hover:underline"
+              className="inline-flex items-center gap-1.5 text-body font-medium text-brand hover:underline"
             >
               <ArrowLeft className="h-4 w-4" />
               Voltar ao painel
