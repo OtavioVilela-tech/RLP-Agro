@@ -10,12 +10,15 @@ export function ResultValue({
   size = "md",
   showWord = false,
   format = formatCurrency,
+  inverse = false,
   className,
 }: {
   value: number;
   size?: "sm" | "md" | "lg";
   showWord?: boolean;
   format?: (n: number) => string;
+  /** Sobre fundo escuro (bloco de destaque): texto branco; sinal e ícone seguem dizendo o resultado. */
+  inverse?: boolean;
   className?: string;
 }) {
   const tone = value > 0 ? "profit" : value < 0 ? "loss" : "neutral";
@@ -27,9 +30,10 @@ export function ResultValue({
     <span
       className={cn(
         "inline-flex items-center gap-1.5 whitespace-nowrap font-bold tabular-nums",
-        tone === "profit" && "text-profit-ink",
-        tone === "loss" && "text-loss-ink",
-        tone === "neutral" && "text-ink-muted",
+        !inverse && tone === "profit" && "text-profit-ink",
+        !inverse && tone === "loss" && "text-loss-ink",
+        !inverse && tone === "neutral" && "text-ink-muted",
+        inverse && "text-white",
         size === "sm" && "text-body [&_svg]:size-4",
         size === "md" && "text-heading [&_svg]:size-5",
         size === "lg" && "text-hero [&_svg]:size-7",

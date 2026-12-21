@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -91,10 +90,7 @@ export default function CadastroPage() {
 
         <Card>
           <CardHeader className="space-y-1">
-            <CardTitle className="text-xl">Criar conta no RLP Agro</CardTitle>
-            <CardDescription>
-              Comece a organizar sua propriedade cafeeira em poucos passos.
-            </CardDescription>
+            <CardTitle className="text-xl">Criar conta</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">

@@ -14,7 +14,7 @@ export function ActionCard({
   href,
   className,
 }: {
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   title: string;
   description?: string;
   href: string;
@@ -24,13 +24,15 @@ export function ActionCard({
     <Link
       href={href}
       className={cn(
-        "group flex min-h-touch-lg items-center gap-4 rounded-card border border-line bg-surface p-4 shadow-card transition-colors hover:border-brand hover:bg-brand-soft",
+        "group flex min-h-touch-lg items-center gap-4 rounded-card border border-line bg-surface px-5 py-4 transition-colors hover:border-brand hover:bg-surface-sunken",
         className
       )}
     >
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand-strong group-hover:bg-surface [&_svg]:size-6">
-        {icon}
-      </span>
+      {icon ? (
+        <span aria-hidden className="shrink-0 text-brand-strong [&_svg]:size-6">
+          {icon}
+        </span>
+      ) : null}
       <span className="min-w-0 flex-1">
         <span className="block text-title font-semibold text-ink">{title}</span>
         {description ? (

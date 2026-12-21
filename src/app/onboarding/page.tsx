@@ -54,10 +54,7 @@ export default async function OnboardingPage({
                 ? "Cadastrar nova propriedade"
                 : `Bem-vindo(a), ${profile.full_name}!`}
             </CardTitle>
-            <CardDescription>
-              Cadastre os dados básicos da sua fazenda. Você poderá completar ou
-              alterar as áreas e os talhões a qualquer momento.
-            </CardDescription>
+            <CardDescription>Dá para mudar tudo depois.</CardDescription>
           </CardHeader>
           <CardContent>
             <CreateFarmForm />

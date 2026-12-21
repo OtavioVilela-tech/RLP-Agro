@@ -5,14 +5,12 @@ import { useActionState } from "react";
 import {
   Archive,
   ArchiveRestore,
-  Building2,
   Eye,
   Loader2,
   MapPin,
   Pencil,
   Plus,
   Sprout,
-  Trees,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -204,9 +202,6 @@ export function PropertyClient({
           <h1 className="text-page font-bold text-ink">
             Minha propriedade
           </h1>
-          <p className="text-body text-ink-muted">
-            Cadastro da fazenda, comparação de áreas e gerenciamento de talhões.
-          </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {canManageProperty && (
@@ -237,16 +232,12 @@ export function PropertyClient({
         <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-start justify-between gap-4">
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <Building2 className="h-5 w-5 text-brand" />
-                <CardTitle className="text-lg">{farm.name}</CardTitle>
-              </div>
+              <CardTitle>{farm.name}</CardTitle>
               <CardDescription>
-                Proprietário: <strong className="text-brand-strong">{ownerName}</strong>
-                {farm.document ? ` • CPF/CNPJ: ${farm.document}` : ""}
+                {ownerName}
+                {farm.document ? `, CPF/CNPJ ${farm.document}` : ""}
               </CardDescription>
             </div>
-            <Badge variant="coffee">Cafeicultura</Badge>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2 text-body">
@@ -269,25 +260,25 @@ export function PropertyClient({
             <div className="grid gap-3 grid-cols-2 sm:grid-cols-4">
               <div className="rounded-card border border-line p-3">
                 <p className="text-caption text-ink-muted">Área total</p>
-                <p className="mt-1 font-mono text-lg font-bold text-brand-strong tabular-nums">
+                <p className="mt-1 text-title font-bold text-brand-strong tabular-nums">
                   {formatHectares(totalArea)}
                 </p>
               </div>
               <div className="rounded-card border border-line p-3">
                 <p className="text-caption text-ink-muted">Área produtiva</p>
-                <p className="mt-1 font-mono text-lg font-bold text-brand tabular-nums">
+                <p className="mt-1 text-title font-bold text-brand tabular-nums">
                   {formatHectares(productiveArea)}
                 </p>
               </div>
               <div className="rounded-card border border-line p-3">
                 <p className="text-caption text-ink-muted">Outras áreas</p>
-                <p className="mt-1 font-mono text-lg font-bold text-ink tabular-nums">
+                <p className="mt-1 text-title font-bold text-ink tabular-nums">
                   {formatHectares(otherAreas)}
                 </p>
               </div>
               <div className="rounded-card border border-brand/30 bg-brand-soft/60 p-3">
                 <p className="text-caption text-brand-strong">Soma dos talhões</p>
-                <p className="mt-1 font-mono text-lg font-bold text-brand-strong tabular-nums">
+                <p className="mt-1 text-title font-bold text-brand-strong tabular-nums">
                   {formatHectares(registeredPlotArea)}
                 </p>
               </div>
@@ -298,13 +289,9 @@ export function PropertyClient({
         {/* Comparativo automático */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Trees className="h-4 w-4 text-brand" />
+            <CardTitle>
               Comparativo de áreas
             </CardTitle>
-            <CardDescription>
-              Cálculo automático dos talhões em relação à propriedade.
-            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
@@ -378,10 +365,6 @@ export function PropertyClient({
               <Sprout className="h-5 w-5 text-brand" />
               Talhões da propriedade
             </CardTitle>
-            <CardDescription>
-              Cadastre cada talhão com os dados técnicos disponíveis (campos
-              técnicos são opcionais).
-            </CardDescription>
           </div>
 
           <SegmentedControl

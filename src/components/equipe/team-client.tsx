@@ -212,10 +212,6 @@ export function TeamClient({
           <h1 className="text-page font-bold text-ink">
             Funcionários e equipe
           </h1>
-          <p className="text-body text-ink-muted">
-            Gerencie perfis de acesso, permissões financeiras e histórico de
-            operações da propriedade.
-          </p>
         </div>
 
         {canManageTeam && (
@@ -254,10 +250,6 @@ export function TeamClient({
             <Users className="h-5 w-5 text-brand" />
             Equipe da propriedade ({members.length})
           </CardTitle>
-          <CardDescription>
-            Usuários com acesso ativo ou inativo a esta fazenda. Funcionários
-            não visualizam dados financeiros sem autorização explícita.
-          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
@@ -362,10 +354,7 @@ export function TeamClient({
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Convites pendentes</CardTitle>
-            <CardDescription>
-              Quando o usuário criar conta no RLP Agro com o e-mail convidado, o
-              vínculo com a propriedade é feito automaticamente.
-            </CardDescription>
+            <CardDescription>Entram sozinhos ao criar conta com o e-mail convidado.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">
             {invitations.map((inv) => (
@@ -378,7 +367,7 @@ export function TeamClient({
                     {inv.full_name ? `${inv.full_name} (${inv.email})` : inv.email}
                   </p>
                   <p className="text-caption text-ink-muted">
-                    Perfil previsto: {ROLE_LABELS[inv.role]} • Enviado em{" "}
+                    {ROLE_LABELS[inv.role]}, enviado em{" "}
                     {formatDateTimeBR(inv.created_at)}
                   </p>
                 </div>
@@ -405,10 +394,6 @@ export function TeamClient({
               <History className="h-5 w-5 text-brand" />
               Histórico de ações
             </CardTitle>
-            <CardDescription>
-              Registro de quem realizou cada operação e quando, garantindo
-              rastreabilidade.
-            </CardDescription>
           </CardHeader>
           <CardContent>
             {auditLogs.length === 0 ? (

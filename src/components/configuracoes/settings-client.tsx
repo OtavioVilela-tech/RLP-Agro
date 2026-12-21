@@ -2,13 +2,11 @@
 
 import * as React from "react";
 import { useActionState } from "react";
-import { CheckCircle2, Layers, Loader2, User } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -19,27 +17,11 @@ import {
   updateProfileAction,
   type ProfileActionState,
 } from "@/app/(app)/configuracoes/actions";
-import { ROLE_LABELS } from "@/lib/permissions";
-import type { Farm, FarmRole, Profile } from "@/types/database";
+import type { Profile } from "@/types/database";
 
 const initialState: ProfileActionState = {};
 
-const MODULAR_ACTIVITIES = [
-  { name: "Cafeicultura", active: true, desc: "Talhões, safras, colheita em litros/sacas e beneficiamento." },
-  { name: "Soja & Milho (Grãos)", active: false, desc: "Módulo futuro acoplável à mesma estrutura de talhões e custos." },
-  { name: "Pecuária Leiteira", active: false, desc: "Módulo futuro para rebanho, ordenha e receita leiteira." },
-  { name: "Pecuária de Corte", active: false, desc: "Módulo futuro para lotes de gado, manejo e venda de animais." },
-];
-
-export function SettingsClient({
-  profile,
-  farm,
-  role,
-}: {
-  profile: Profile;
-  farm: Farm;
-  role: FarmRole;
-}) {
+export function SettingsClient({ profile }: { profile: Profile }) {
   const [state, formAction, isPending] = useActionState(
     updateProfileAction,
     initialState
@@ -51,22 +33,12 @@ export function SettingsClient({
         <h1 className="text-page font-bold text-ink">
           Configurações
         </h1>
-        <p className="text-body text-ink-muted">
-          Preferências da sua conta, arquitetura modular da propriedade e
-          preparo para uso em campo.
-        </p>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="max-w-xl">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <User className="h-4 w-4 text-brand" />
-              Meu perfil
-            </CardTitle>
-            <CardDescription>
-              Perfil atual em {farm.name}: <strong>{ROLE_LABELS[role]}</strong>
-            </CardDescription>
+            <CardTitle>Meu perfil</CardTitle>
           </CardHeader>
           <CardContent>
             <form action={formAction} className="space-y-4">
@@ -117,40 +89,6 @@ export function SettingsClient({
                 )}
               </Button>
             </form>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Layers className="h-4 w-4 text-brand" />
-              Arquitetura modular de atividades
-            </CardTitle>
-            <CardDescription>
-              Estrutura preparada para expandir além da cafeicultura sem
-              reconstruir o banco ou o financeiro.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {MODULAR_ACTIVITIES.map((mod) => (
-              <div
-                key={mod.name}
-                className="flex items-start justify-between gap-3 rounded-card border border-line bg-canvas/70 p-3.5"
-              >
-                <div>
-                  <p className="text-body font-semibold text-brand-strong flex items-center gap-2">
-                    {mod.name}
-                    {mod.active && (
-                      <CheckCircle2 className="h-4 w-4 text-brand" />
-                    )}
-                  </p>
-                  <p className="text-caption text-ink-muted mt-0.5">{mod.desc}</p>
-                </div>
-                <Badge variant={mod.active ? "default" : "muted"}>
-                  {mod.active ? "Ativo" : "Planejado"}
-                </Badge>
-              </div>
-            ))}
           </CardContent>
         </Card>
       </div>

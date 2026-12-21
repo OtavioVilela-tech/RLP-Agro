@@ -50,7 +50,7 @@ export function PlotCard({
           <p className="truncate text-title font-semibold text-ink">{name}</p>
           <p className="text-body text-ink-muted">
             {formatArea(areaHa, areaUnit)}
-            {variety ? ` · ${variety}` : ""}
+            {variety ? `, ${variety}` : ""}
           </p>
         </div>
         <ChevronRight aria-hidden className="mt-0.5 size-6 shrink-0 text-ink-muted group-hover:text-brand-strong" />

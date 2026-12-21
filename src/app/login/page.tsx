@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -70,10 +69,7 @@ export default function LoginPage() {
 
         <Card>
           <CardHeader className="space-y-1">
-            <CardTitle className="text-xl">Entrar na sua propriedade</CardTitle>
-            <CardDescription>
-              Acesse o painel de gestão cafeeira com seu e-mail e senha.
-            </CardDescription>
+            <CardTitle className="text-xl">Entrar</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">

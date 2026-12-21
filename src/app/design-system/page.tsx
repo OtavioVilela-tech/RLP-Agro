@@ -2,9 +2,6 @@ import { notFound } from "next/navigation";
 import {
   AlertTriangle,
   MapPin,
-  Receipt,
-  Sprout,
-  Tractor,
   TrendingDown,
   TrendingUp,
 } from "lucide-react";
@@ -17,9 +14,9 @@ import { StatTile } from "@/components/ui/stat-tile";
 import { PlotCard } from "@/components/ui/plot-card";
 import { ActionAlert } from "@/components/ui/action-alert";
 import { ActionCard } from "@/components/ui/action-card";
+import { PlotList } from "@/components/ui/plot-list";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FeedbackBanner } from "@/components/ui/feedback-banner";
-import { formatCurrency } from "@/lib/utils";
 import { MarginChartDemo, QuickEntryDemo, UnitToggleDemo } from "./demo-client";
 
 export const metadata = { title: "Design system" };
@@ -33,23 +30,19 @@ export default function DesignSystemPage() {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 p-4 pb-32 sm:p-8">
       <header>
-        <h1 className="text-page font-bold text-ink">RLP Agro · design system</h1>
+        <h1 className="text-page font-bold text-ink">RLP Agro, design system</h1>
         <p className="text-body text-ink-muted">Componentes reais do app, com dados de exemplo.</p>
       </header>
 
       <section className="flex flex-col gap-4">
         <h2 className="text-heading font-semibold">Indicadores</h2>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <StatTile
-            label="Resultado da safra"
-            value={<ResultValue value={66200} size="lg" />}
+            variant="hero"
+            className="sm:col-span-2"
+            label="Resultado"
+            value={<ResultValue value={66200} size="lg" inverse />}
             comparison={{ delta: 12400, label: "vs safra 24/25" }}
-          />
-          <StatTile
-            label="Custo por saca"
-            value={formatCurrency(812)}
-            comparison={{ delta: -38, label: "vs safra 24/25" }}
-            hint="Menor é melhor"
           />
           <StatTile
             label="Sacas colhidas"
@@ -57,7 +50,23 @@ export default function DesignSystemPage() {
             unit="sc"
             comparison={{ delta: 160, label: "vs safra 24/25", format: saca }}
           />
+          <StatTile label="Área em talhões" value="5,25" unit="Alq" />
+          <StatTile label="Pés de café" value="81.000" />
         </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-heading font-semibold">
+          Talhões <span className="font-normal text-ink-muted">3</span>
+        </h2>
+        <PlotList
+          areaUnit="alq_mineiro"
+          plots={[
+            { id: "1", name: "Talhão 1, lavoura alta", variety: "Catuaí 144", areaHa: 10.02, plants: 50000, href: "#t1" },
+            { id: "2", name: "Talhão 2", variety: "Mundo Novo", areaHa: 7.26, plants: 31000, href: "#t2" },
+            { id: "3", name: "Talhão 3, baixada", variety: null, areaHa: 8.13, plants: null, href: "#t3" },
+          ]}
+        />
       </section>
 
       <section className="flex flex-col gap-4">
@@ -94,10 +103,10 @@ export default function DesignSystemPage() {
       <section className="flex flex-col gap-4">
         <h2 className="text-heading font-semibold">O que você quer fazer agora?</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <ActionCard icon={<MapPin />} title="Cadastrar talhões" description="Nome, área e variedade" href="#talhoes" />
-          <ActionCard icon={<Receipt />} title="Lançar um gasto" description="Adubo, diária, diesel…" href="#gasto" />
-          <ActionCard icon={<Sprout />} title="Lançar colheita" description="Sacas por talhão" href="#colheita" />
-          <ActionCard icon={<Tractor />} title="Resumo da safra passada" description="Para ter com o que comparar" href="#safra" />
+          <ActionCard title="Cadastrar talhões" description="Nome, área e variedade" href="#talhoes" />
+          <ActionCard title="Lançar um gasto" description="Adubo, diária, diesel…" href="#gasto" />
+          <ActionCard title="Lançar colheita" description="Sacas por talhão" href="#colheita" />
+          <ActionCard title="Resumo da safra passada" description="Para ter com o que comparar" href="#safra" />
         </div>
       </section>
 

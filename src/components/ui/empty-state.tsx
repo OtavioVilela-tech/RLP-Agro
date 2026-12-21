@@ -21,12 +21,12 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center gap-3 rounded-card border border-dashed border-line-strong bg-surface-sunken px-6 py-10 text-center",
+        "flex flex-col items-center gap-3 rounded-card border border-line bg-surface px-6 py-12 text-center",
         className
       )}
     >
       {icon ? (
-        <span className="flex size-14 items-center justify-center rounded-full bg-surface text-brand-strong [&_svg]:size-7">
+        <span className="text-ink-muted [&_svg]:size-8" aria-hidden>
           {icon}
         </span>
       ) : null}
