@@ -66,6 +66,7 @@ export interface FarmInvitation {
   permissions: FarmPermissions;
   invited_by: string | null;
   status: "pending" | "accepted" | "revoked";
+  expires_at: string;
   created_at: string;
 }
 
