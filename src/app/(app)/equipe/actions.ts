@@ -19,6 +19,34 @@ export interface TeamActionResult {
   success?: string;
 }
 
+/**
+ * Espelha private.can_grant (migração 0006) para dar uma mensagem clara antes
+ * de o banco recusar. Quem não é proprietário só gerencia funcionários, só
+ * concede permissões que também tem e nunca concede "gerenciar equipe".
+ * A regra que vale de verdade é a do banco (RLS); esta é só para a UX.
+ */
+function grantError(
+  actorRole: FarmRole,
+  actorPermissions: FarmPermissions,
+  targetRole: FarmRole,
+  permissions: FarmPermissions
+): string | null {
+  if (actorRole === "owner") return null;
+  if (targetRole !== "employee") {
+    return "Apenas o proprietário pode adicionar ou alterar administradores.";
+  }
+  for (const [key, value] of Object.entries(permissions)) {
+    if (!value) continue;
+    if (key === "manage_team") {
+      return "Apenas o proprietário pode conceder a permissão de gerenciar a equipe.";
+    }
+    if (!hasPermission(actorRole, actorPermissions, key as keyof FarmPermissions)) {
+      return "Você só pode conceder permissões que você também tem.";
+    }
+  }
+  return null;
+}
+
 const inviteSchema = z.object({
   email: z.string().trim().email("Informe um e-mail válido."),
   full_name: z.string().trim().optional(),
@@ -54,6 +82,14 @@ export async function addOrInviteMemberAction(
     payload.permissions
   );
 
+  const inviteGrantError = grantError(
+    ctx.role,
+    ctx.permissions,
+    parsed.data.role,
+    resolvedPermissions
+  );
+  if (inviteGrantError) return { error: inviteGrantError };
+
   const supabase = await createServerSupabaseClient();
   const adminClient = createAdminSupabaseClient();
 
@@ -63,9 +99,21 @@ export async function addOrInviteMemberAction(
     const { data: prof } = await adminClient
       .from("profiles")
       .select("id")
-      .ilike("email", normalizedEmail)
+      // eq (e não ilike): "_" e "%" em e-mails não podem virar curingas de busca
+      .eq("email", normalizedEmail)
       .maybeSingle();
-    existingProfileId = prof?.id ?? null;
+
+    // Só vincula direto quem tem conta com ESSE e-mail já confirmado no Auth
+    // (fonte da verdade). Caso contrário, segue como convite pendente.
+    if (prof?.id) {
+      const { data: authUser } = await adminClient.auth.admin.getUserById(
+        prof.id
+      );
+      const confirmed =
+        authUser?.user?.email_confirmed_at &&
+        authUser.user.email?.toLowerCase() === normalizedEmail;
+      existingProfileId = confirmed ? prof.id : null;
+    }
   }
 
   if (existingProfileId) {
@@ -190,6 +238,24 @@ export async function updateMemberPermissionsAction(payload: {
   }
 
   const normalized = normalizePermissions(payload.role, payload.permissions);
+
+  if (ctx.role !== "owner" && target.role !== "employee") {
+    return {
+      error: "Apenas o proprietário pode adicionar ou alterar administradores.",
+    };
+  }
+  if (target.user_id === ctx.user.id) {
+    return { error: "Você não pode alterar as próprias permissões." };
+  }
+  if (payload.status !== "inactive") {
+    const updateGrantError = grantError(
+      ctx.role,
+      ctx.permissions,
+      payload.role,
+      normalized
+    );
+    if (updateGrantError) return { error: updateGrantError };
+  }
 
   const { error } = await supabase
     .from("farm_members")
