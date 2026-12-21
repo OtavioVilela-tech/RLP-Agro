@@ -1,29 +1,23 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Circle,
-  MapPin,
-  Package,
-  Sprout,
-  TrendingUp,
-  Users,
-  Wallet,
-} from "lucide-react";
+import { MapPin, Sprout, Users } from "lucide-react";
 import { PlotAreaChart } from "@/components/dashboard/plot-area-chart";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { getActiveFarmContext } from "@/lib/farm-context";
 import { hasPermission } from "@/lib/permissions";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { formatCurrency, formatHectares, formatNumber } from "@/lib/utils";
+import { ActionAlert } from "@/components/ui/action-alert";
+import { ActionCard } from "@/components/ui/action-card";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PlotCard } from "@/components/ui/plot-card";
+import { ResultValue } from "@/components/ui/result-value";
+import { StatTile } from "@/components/ui/stat-tile";
+import {
+  AREA_UNIT_SHORT,
+  convertArea,
+  defaultAreaUnit,
+  formatArea,
+  formatNumber,
+} from "@/lib/utils";
 
 export default async function DashboardPage() {
   const ctx = await getActiveFarmContext();
@@ -60,7 +54,7 @@ export default async function DashboardPage() {
       : Promise.resolve({ data: null }),
     supabase
       .from("harvest_records")
-      .select("standardized_kg")
+      .select("plot_id, standardized_kg")
       .eq("farm_id", ctx.activeFarm.id),
     supabase
       .from("inventory_items")
@@ -98,247 +92,195 @@ export default async function DashboardPage() {
     (item) => Number(item.current_quantity) <= Number(item.minimum_quantity)
   ).length;
 
+  const areaUnit = defaultAreaUnit(ctx.activeFarm.state);
+  const unitShort = AREA_UNIT_SHORT[areaUnit];
+
+  const harvestedPlotIds = new Set((harvestData ?? []).map((h) => h.plot_id));
+  const plotsWithoutHarvest = activePlots.filter(
+    (p) => !harvestedPlotIds.has(p.id)
+  );
+
   const chartData = activePlots.slice(0, 10).map((p) => ({
     name: p.name.length > 16 ? `${p.name.slice(0, 16)}…` : p.name,
-    area: Number(p.area_hectares || 0),
+    area: convertArea(Number(p.area_hectares || 0), areaUnit),
     variety: p.coffee_variety ?? "Não informada",
   }));
+  const biggestPlot = [...activePlots].sort(
+    (a, b) => Number(b.area_hectares || 0) - Number(a.area_hectares || 0)
+  )[0];
 
-  const checklist = [
+  // Avisos: só o que tem ação, no máximo 3, o mais importante primeiro.
+  const alerts: React.ComponentProps<typeof ActionAlert>[] = [];
+  if (activePlots.length === 0) {
+    alerts.push({
+      tone: "info",
+      title: "Cadastre seus talhões",
+      description: "É com eles que o app mostra a margem de cada parte da lavoura.",
+      action: { label: "Cadastrar talhões", href: "/propriedade" },
+    });
+  } else if (plotsWithoutHarvest.length > 0) {
+    alerts.push({
+      tone: "warn",
+      title:
+        plotsWithoutHarvest.length === 1
+          ? `${plotsWithoutHarvest[0].name} está sem colheita lançada`
+          : `${plotsWithoutHarvest.length} talhões estão sem colheita lançada`,
+      description: "Sem a colheita, a margem do talhão não aparece.",
+      action: { label: "Ver talhões", href: "/propriedade" },
+    });
+  }
+  if (lowStockCount > 0) {
+    alerts.push({
+      tone: "warn",
+      title:
+        lowStockCount === 1
+          ? "1 insumo está com estoque baixo"
+          : `${lowStockCount} insumos estão com estoque baixo`,
+      action: { label: "Ver estoque", href: "/estoque" },
+    });
+  }
+
+  const nextSteps = [
     {
       done: Boolean(ctx.activeFarm.name && ctx.activeFarm.total_area > 0),
-      label: "Completar dados e áreas da propriedade",
+      icon: <MapPin />,
+      title: "Completar dados da fazenda",
+      description: "Área total e área de café",
       href: "/propriedade",
     },
     {
       done: activePlots.length > 0,
-      label: "Cadastrar os talhões da lavoura de café",
+      icon: <Sprout />,
+      title: "Cadastrar talhões",
+      description: "Nome, área e variedade",
       href: "/propriedade",
     },
     {
       done: (activeMembersCount ?? 0) > 1,
-      label: "Convidar administradores ou funcionários da equipe",
+      icon: <Users />,
+      title: "Chamar a equipe",
+      description: "Administrador ou funcionário",
       href: "/equipe",
     },
-  ];
+  ].filter((step) => !step.done);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Badge variant="default">Visão geral • Dados reais</Badge>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#183D2B]">
-            {ctx.activeFarm.name}
-          </h1>
-          <p className="text-sm text-[#747D76]">
-            Painel consolidado da propriedade cafeeira.
-          </p>
-        </div>
+    <div className="flex flex-col gap-8">
+      <header className="flex flex-col gap-1">
+        <h1 className="text-page font-bold text-ink">{ctx.activeFarm.name}</h1>
+        <p className="text-body text-ink-muted">Resumo da fazenda</p>
+      </header>
 
-        <div className="flex flex-wrap gap-2">
-          <Button asChild variant="outline" size="sm">
-            <Link href="/propriedade">
-              <MapPin className="h-4 w-4" />
-              Gerenciar talhões
-            </Link>
-          </Button>
-          <Button asChild size="sm">
-            <Link href="/equipe">
-              <Users className="h-4 w-4" />
-              Equipe
-            </Link>
-          </Button>
-        </div>
-      </div>
-
-      {/* KPIs da propriedade e produção */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#747D76]">
-                Talhões ativos
-              </span>
-              <Sprout className="h-4 w-4 text-[#287A4B]" />
-            </div>
-            <p className="mt-2 font-mono text-2xl font-bold text-[#183D2B] tabular-nums">
-              {activePlots.length}
-            </p>
-            <p className="mt-1 text-xs text-[#747D76]">
-              Área mapeada: {formatHectares(mappedArea)}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#747D76]">
-                Área produtiva / Total
-              </span>
-              <MapPin className="h-4 w-4 text-[#287A4B]" />
-            </div>
-            <p className="mt-2 font-mono text-2xl font-bold text-[#183D2B] tabular-nums">
-              {formatHectares(ctx.activeFarm.productive_area)}
-            </p>
-            <p className="mt-1 text-xs text-[#747D76]">
-              Total da fazenda: {formatHectares(ctx.activeFarm.total_area)}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#747D76]">
-                Produção colhida (60 kg)
-              </span>
-              <TrendingUp className="h-4 w-4 text-[#287A4B]" />
-            </div>
-            <p className="mt-2 font-mono text-2xl font-bold text-[#183D2B] tabular-nums">
-              {formatNumber(Math.round(totalSacks))} sc
-            </p>
-            <p className="mt-1 text-xs text-[#747D76]">
-              {totalPlants > 0
-                ? `${formatNumber(totalPlants)} pés cadastrados`
-                : "Módulo de colheitas na Fase 2"}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#747D76]">
-                Equipe e estoque
-              </span>
-              <Package className="h-4 w-4 text-[#287A4B]" />
-            </div>
-            <p className="mt-2 font-mono text-2xl font-bold text-[#183D2B] tabular-nums">
-              {activeMembersCount ?? 1} membro(s)
-            </p>
-            <p className="mt-1 text-xs text-[#747D76]">
-              {lowStockCount > 0
-                ? `${lowStockCount} insumo(s) em estoque baixo`
-                : "Sem alertas de estoque no momento"}
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Cards financeiros — apenas para quem tem permissão view_financial */}
-      {canViewFinancial && (
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Card>
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#747D76]">
-                  Receita total registrada
-                </span>
-                <Wallet className="h-4 w-4 text-[#287A4B]" />
-              </div>
-              <p className="mt-2 font-mono text-2xl font-bold text-[#287A4B] tabular-nums">
-                {formatCurrency(totalIncome)}
-              </p>
-              <p className="mt-1 text-xs text-[#747D76]">
-                Lançamentos financeiros a partir da Fase 3
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#747D76]">
-                  Despesas totais registradas
-                </span>
-                <Wallet className="h-4 w-4 text-[#747D76]" />
-              </div>
-              <p className="mt-2 font-mono text-2xl font-bold text-[#183D2B] tabular-nums">
-                {formatCurrency(totalExpenses)}
-              </p>
-              <p className="mt-1 text-xs text-[#747D76]">
-                Contas a pagar e custos operacionais
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#747D76]">
-                  Resultado operacional
-                </span>
-                <TrendingUp className="h-4 w-4 text-[#287A4B]" />
-              </div>
-              <p
-                className={`mt-2 font-mono text-2xl font-bold tabular-nums ${
-                  operatingResult >= 0 ? "text-[#287A4B]" : "text-red-600"
-                }`}
-              >
-                {formatCurrency(operatingResult)}
-              </p>
-              <p className="mt-1 text-xs text-[#747D76]">
-                Receitas menos despesas registradas
-              </p>
-            </CardContent>
-          </Card>
-        </div>
+      {alerts.length > 0 && (
+        <section aria-label="Avisos" className="flex flex-col gap-3">
+          {alerts.slice(0, 3).map((a) => (
+            <ActionAlert key={a.title} {...a} />
+          ))}
+        </section>
       )}
 
-      {/* Gráfico real de área por talhão + checklist Fase 1 */}
-      <div className="grid gap-5 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle>Distribuição de área por talhão (ha)</CardTitle>
-            <CardDescription>
-              Gráfico conectado diretamente aos talhões cadastrados no banco de
-              dados.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <PlotAreaChart data={chartData} />
-          </CardContent>
-        </Card>
+      <section
+        aria-label="Números da fazenda"
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {canViewFinancial && (
+          <StatTile
+            label="Resultado lançado"
+            value={<ResultValue value={operatingResult} size="lg" />}
+            hint="Receitas menos despesas lançadas"
+          />
+        )}
+        <StatTile
+          label="Sacas colhidas"
+          value={formatNumber(Math.round(totalSacks))}
+          unit="sc"
+          hint="Sacas de 60 kg"
+        />
+        <StatTile
+          label="Área em talhões"
+          value={formatArea(mappedArea, areaUnit).replace(` ${unitShort}`, "")}
+          unit={unitShort}
+          hint={`Fazenda: ${formatArea(ctx.activeFarm.total_area, areaUnit)}`}
+        />
+        <StatTile
+          label="Talhões ativos"
+          value={formatNumber(activePlots.length)}
+          hint={
+            totalPlants > 0 ? `${formatNumber(totalPlants)} pés cadastrados` : undefined
+          }
+        />
+      </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Primeiros passos (Fase 1)</CardTitle>
-            <CardDescription>
-              Prepare a base da propriedade para safras, financeiro e custos.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {checklist.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="flex items-start justify-between gap-2 rounded-xl border border-[#DCE4DE] bg-[#F5F7F5]/70 px-3.5 py-3 text-sm hover:bg-[#E8F2EA]/60 transition-colors"
-              >
-                <span className="flex items-start gap-2.5">
-                  {item.done ? (
-                    <CheckCircle2 className="h-4 w-4 text-[#287A4B] shrink-0 mt-0.5" />
-                  ) : (
-                    <Circle className="h-4 w-4 text-[#747D76] shrink-0 mt-0.5" />
-                  )}
-                  <span
-                    className={
-                      item.done
-                        ? "font-medium text-[#183D2B]"
-                        : "font-medium text-[#14241B]"
-                    }
-                  >
-                    {item.label}
-                  </span>
-                </span>
-                <ArrowRight className="h-4 w-4 text-[#747D76] shrink-0 mt-0.5" />
-              </Link>
+      {nextSteps.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-heading font-semibold text-ink">
+            O que você quer fazer agora?
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {nextSteps.map((step) => (
+              <ActionCard
+                key={step.title}
+                icon={step.icon}
+                title={step.title}
+                description={step.description}
+                href={step.href}
+              />
             ))}
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+        </section>
+      )}
+
+      <section className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-heading font-semibold text-ink">Seus talhões</h2>
+          {activePlots.length > 0 && (
+            <Button asChild variant="outline" size="sm">
+              <Link href="/propriedade">Ver todos</Link>
+            </Button>
+          )}
+        </div>
+        {activePlots.length === 0 ? (
+          <EmptyState
+            icon={<MapPin />}
+            title="Nenhum talhão cadastrado"
+            description="Cadastre seus talhões para ver a margem de cada um."
+            action={
+              <Button asChild>
+                <Link href="/propriedade">Cadastrar talhão</Link>
+              </Button>
+            }
+          />
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {activePlots.slice(0, 6).map((p) => (
+              <PlotCard
+                key={p.id}
+                name={p.name}
+                areaHa={Number(p.area_hectares || 0)}
+                areaUnit={areaUnit}
+                variety={p.coffee_variety}
+                margin={null}
+                pending={
+                  harvestedPlotIds.has(p.id)
+                    ? { label: "Margem chega com os custos", tone: "muted" }
+                    : undefined
+                }
+                href="/propriedade"
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {activePlots.length > 1 && biggestPlot && (
+        <section className="rounded-card border border-line bg-surface p-5 shadow-card">
+          <h2 className="mb-4 text-heading font-semibold text-ink">
+            {biggestPlot.name} é o maior talhão, com{" "}
+            {formatArea(Number(biggestPlot.area_hectares || 0), areaUnit)}
+          </h2>
+          <PlotAreaChart data={chartData} unitLabel={unitShort} />
+        </section>
+      )}
     </div>
   );
 }

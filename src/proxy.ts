@@ -2,7 +2,14 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabasePublicEnv, isSupabaseConfigured } from "@/lib/supabase/env";
 
-const PUBLIC_PATHS = ["/login", "/cadastro", "/auth/callback", "/setup"];
+const PUBLIC_PATHS = [
+  "/login",
+  "/cadastro",
+  "/auth/callback",
+  "/setup",
+  // Vitrine do design system: só existe em desenvolvimento (a página dá 404 em produção).
+  ...(process.env.NODE_ENV !== "production" ? ["/design-system"] : []),
+];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;

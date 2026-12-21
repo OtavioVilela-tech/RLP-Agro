@@ -81,7 +81,7 @@ export default function CadastroPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-center bg-[#F5F7F5] px-4 py-10">
+    <div className="min-h-screen flex flex-col justify-center bg-canvas px-4 py-10">
       <div className="mx-auto w-full max-w-md space-y-6">
         <div className="flex justify-center">
           <Link href="/">
@@ -168,11 +168,11 @@ export default function CadastroPage() {
               </Button>
             </form>
 
-            <div className="mt-5 border-t border-[#DCE4DE] pt-4 text-center text-sm text-[#747D76]">
+            <div className="mt-5 border-t border-line pt-4 text-center text-body text-ink-muted">
               Já possui conta?{" "}
               <Link
                 href="/login"
-                className="font-semibold text-[#287A4B] hover:underline"
+                className="font-semibold text-brand hover:underline"
               >
                 Entrar
               </Link>

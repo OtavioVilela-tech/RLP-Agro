@@ -48,10 +48,10 @@ export function SettingsClient({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#183D2B]">
+        <h1 className="text-page font-bold text-ink">
           Configurações
         </h1>
-        <p className="text-sm text-[#747D76]">
+        <p className="text-body text-ink-muted">
           Preferências da sua conta, arquitetura modular da propriedade e
           preparo para uso em campo.
         </p>
@@ -61,7 +61,7 @@ export function SettingsClient({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <User className="h-4 w-4 text-[#287A4B]" />
+              <User className="h-4 w-4 text-brand" />
               Meu perfil
             </CardTitle>
             <CardDescription>
@@ -123,7 +123,7 @@ export function SettingsClient({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Layers className="h-4 w-4 text-[#287A4B]" />
+              <Layers className="h-4 w-4 text-brand" />
               Arquitetura modular de atividades
             </CardTitle>
             <CardDescription>
@@ -135,16 +135,16 @@ export function SettingsClient({
             {MODULAR_ACTIVITIES.map((mod) => (
               <div
                 key={mod.name}
-                className="flex items-start justify-between gap-3 rounded-xl border border-[#DCE4DE] bg-[#F5F7F5]/70 p-3.5"
+                className="flex items-start justify-between gap-3 rounded-card border border-line bg-canvas/70 p-3.5"
               >
                 <div>
-                  <p className="text-sm font-semibold text-[#183D2B] flex items-center gap-2">
+                  <p className="text-body font-semibold text-brand-strong flex items-center gap-2">
                     {mod.name}
                     {mod.active && (
-                      <CheckCircle2 className="h-4 w-4 text-[#287A4B]" />
+                      <CheckCircle2 className="h-4 w-4 text-brand" />
                     )}
                   </p>
-                  <p className="text-xs text-[#747D76] mt-0.5">{mod.desc}</p>
+                  <p className="text-caption text-ink-muted mt-0.5">{mod.desc}</p>
                 </div>
                 <Badge variant={mod.active ? "default" : "muted"}>
                   {mod.active ? "Ativo" : "Planejado"}

@@ -42,7 +42,8 @@ import {
   updatePlotAction,
   type ActionResult,
 } from "@/app/(app)/propriedade/actions";
-import { formatHectares, formatNumber } from "@/lib/utils";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { defaultAreaUnit, formatArea, formatNumber } from "@/lib/utils";
 import type { Farm, Plot, PlotStatus } from "@/types/database";
 
 const PLOT_STATUS_META: Record<
@@ -99,6 +100,10 @@ export function PropertyClient({
   canManagePlots,
   showWelcome = false,
 }: PropertyClientProps) {
+  // Exibição na unidade da fazenda; o formulário continua em hectares (como o banco).
+  const areaUnit = defaultAreaUnit(farm.state);
+  const formatHectares = (value: number | null | undefined) =>
+    formatArea(value, areaUnit);
   const [statusFilter, setStatusFilter] = React.useState<
     "non_archived" | "archived" | "all"
   >("non_archived");
@@ -196,10 +201,10 @@ export function PropertyClient({
       {/* Cabeçalho da página */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#183D2B]">
+          <h1 className="text-page font-bold text-ink">
             Minha propriedade
           </h1>
-          <p className="text-sm text-[#747D76]">
+          <p className="text-body text-ink-muted">
             Cadastro da fazenda, comparação de áreas e gerenciamento de talhões.
           </p>
         </div>
@@ -233,56 +238,56 @@ export function PropertyClient({
           <CardHeader className="flex flex-row items-start justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <Building2 className="h-5 w-5 text-[#287A4B]" />
+                <Building2 className="h-5 w-5 text-brand" />
                 <CardTitle className="text-lg">{farm.name}</CardTitle>
               </div>
               <CardDescription>
-                Proprietário: <strong className="text-[#183D2B]">{ownerName}</strong>
+                Proprietário: <strong className="text-brand-strong">{ownerName}</strong>
                 {farm.document ? ` • CPF/CNPJ: ${farm.document}` : ""}
               </CardDescription>
             </div>
             <Badge variant="coffee">Cafeicultura</Badge>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-2 text-sm">
-              <div className="rounded-lg bg-[#F5F7F5] px-3.5 py-2.5">
-                <p className="text-xs text-[#747D76]">Localização</p>
-                <p className="font-medium text-[#14241B] mt-0.5">
+            <div className="grid gap-3 sm:grid-cols-2 text-body">
+              <div className="rounded-lg bg-canvas px-3.5 py-2.5">
+                <p className="text-caption text-ink-muted">Localização</p>
+                <p className="font-medium text-ink mt-0.5">
                   {farm.city
                     ? `${farm.city}${farm.state ? ` / ${farm.state}` : ""}`
                     : "Não informada"}
                 </p>
               </div>
-              <div className="rounded-lg bg-[#F5F7F5] px-3.5 py-2.5">
-                <p className="text-xs text-[#747D76]">Endereço / Referência</p>
-                <p className="font-medium text-[#14241B] mt-0.5">
+              <div className="rounded-lg bg-canvas px-3.5 py-2.5">
+                <p className="text-caption text-ink-muted">Endereço / Referência</p>
+                <p className="font-medium text-ink mt-0.5">
                   {farm.address || "Não informado"}
                 </p>
               </div>
             </div>
 
             <div className="grid gap-3 grid-cols-2 sm:grid-cols-4">
-              <div className="rounded-xl border border-[#DCE4DE] p-3">
-                <p className="text-xs text-[#747D76]">Área total</p>
-                <p className="mt-1 font-mono text-lg font-bold text-[#183D2B] tabular-nums">
+              <div className="rounded-card border border-line p-3">
+                <p className="text-caption text-ink-muted">Área total</p>
+                <p className="mt-1 font-mono text-lg font-bold text-brand-strong tabular-nums">
                   {formatHectares(totalArea)}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#DCE4DE] p-3">
-                <p className="text-xs text-[#747D76]">Área produtiva</p>
-                <p className="mt-1 font-mono text-lg font-bold text-[#287A4B] tabular-nums">
+              <div className="rounded-card border border-line p-3">
+                <p className="text-caption text-ink-muted">Área produtiva</p>
+                <p className="mt-1 font-mono text-lg font-bold text-brand tabular-nums">
                   {formatHectares(productiveArea)}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#DCE4DE] p-3">
-                <p className="text-xs text-[#747D76]">Outras áreas</p>
-                <p className="mt-1 font-mono text-lg font-bold text-[#14241B] tabular-nums">
+              <div className="rounded-card border border-line p-3">
+                <p className="text-caption text-ink-muted">Outras áreas</p>
+                <p className="mt-1 font-mono text-lg font-bold text-ink tabular-nums">
                   {formatHectares(otherAreas)}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#287A4B]/30 bg-[#E8F2EA]/60 p-3">
-                <p className="text-xs text-[#183D2B]">Soma dos talhões</p>
-                <p className="mt-1 font-mono text-lg font-bold text-[#183D2B] tabular-nums">
+              <div className="rounded-card border border-brand/30 bg-brand-soft/60 p-3">
+                <p className="text-caption text-brand-strong">Soma dos talhões</p>
+                <p className="mt-1 font-mono text-lg font-bold text-brand-strong tabular-nums">
                   {formatHectares(registeredPlotArea)}
                 </p>
               </div>
@@ -294,7 +299,7 @@ export function PropertyClient({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Trees className="h-4 w-4 text-[#287A4B]" />
+              <Trees className="h-4 w-4 text-brand" />
               Comparativo de áreas
             </CardTitle>
             <CardDescription>
@@ -303,48 +308,48 @@ export function PropertyClient({
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[#747D76]">
+              <div className="flex items-center justify-between text-caption">
+                <span className="text-ink-muted">
                   Talhões mapeados vs. área produtiva
                 </span>
-                <span className="font-mono font-semibold text-[#183D2B]">
+                <span className="font-mono font-semibold text-brand-strong">
                   {productiveArea > 0 ? `${occupationPercent}%` : "—"}
                 </span>
               </div>
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E8F2EA]">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-brand-soft">
                 <div
                   className={`h-full rounded-full transition-all ${
                     registeredPlotArea > productiveArea && productiveArea > 0
                       ? "bg-amber-500"
-                      : "bg-[#287A4B]"
+                      : "bg-brand"
                   }`}
                   style={{ width: `${occupationPercent}%` }}
                 />
               </div>
             </div>
 
-            <div className="space-y-2 rounded-xl bg-[#F5F7F5] p-3.5 text-xs">
+            <div className="space-y-2 rounded-card bg-canvas p-3.5 text-caption">
               <div className="flex justify-between">
-                <span className="text-[#747D76]">Talhões ativos:</span>
-                <span className="font-semibold text-[#183D2B]">
+                <span className="text-ink-muted">Talhões ativos:</span>
+                <span className="font-semibold text-brand-strong">
                   {activePlots.length} talhão(ões)
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#747D76]">Plantas informadas:</span>
-                <span className="font-mono font-semibold text-[#183D2B]">
+                <span className="text-ink-muted">Plantas informadas:</span>
+                <span className="font-mono font-semibold text-brand-strong">
                   {totalPlants > 0 ? `${formatNumber(totalPlants)} pés` : "—"}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-[#DCE4DE] pt-2">
-                <span className="text-[#747D76]">
+              <div className="flex justify-between border-t border-line pt-2">
+                <span className="text-ink-muted">
                   {productiveDiff >= 0
                     ? "Área produtiva restante:"
                     : "Excedente sobre área produtiva:"}
                 </span>
                 <span
                   className={`font-mono font-semibold ${
-                    productiveDiff < 0 ? "text-amber-700" : "text-[#287A4B]"
+                    productiveDiff < 0 ? "text-amber-700" : "text-brand"
                   }`}
                 >
                   {productiveArea > 0
@@ -355,7 +360,7 @@ export function PropertyClient({
             </div>
 
             {productiveArea > 0 && registeredPlotArea > productiveArea && (
-              <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+              <p className="text-caption text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
                 A soma dos talhões está{" "}
                 <strong>{formatHectares(registeredPlotArea - productiveArea)}</strong>{" "}
                 acima da área produtiva declarada. Revise as áreas se necessário.
@@ -370,7 +375,7 @@ export function PropertyClient({
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Sprout className="h-5 w-5 text-[#287A4B]" />
+              <Sprout className="h-5 w-5 text-brand" />
               Talhões da propriedade
             </CardTitle>
             <CardDescription>
@@ -379,40 +384,28 @@ export function PropertyClient({
             </CardDescription>
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-[#DCE4DE] bg-[#F5F7F5] p-1 text-xs">
-            {(
-              [
-                { key: "non_archived", label: `Ativos (${activePlots.length})` },
-                { key: "archived", label: `Arquivados (${archivedPlots.length})` },
-                { key: "all", label: `Todos (${plots.length})` },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setStatusFilter(tab.key)}
-                className={`rounded-md px-3 py-1.5 font-medium transition-colors cursor-pointer ${
-                  statusFilter === tab.key
-                    ? "bg-white text-[#183D2B] shadow-xs"
-                    : "text-[#747D76] hover:text-[#183D2B]"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            label="Filtrar talhões"
+            value={statusFilter}
+            onValueChange={setStatusFilter}
+            options={[
+              { value: "non_archived", label: `Ativos (${activePlots.length})` },
+              { value: "archived", label: `Arquivados (${archivedPlots.length})` },
+              { value: "all", label: `Todos (${plots.length})` },
+            ]}
+          />
         </CardHeader>
 
         <CardContent>
           {filteredPlots.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#DCE4DE] bg-[#F5F7F5]/70 px-6 py-10 text-center">
-              <MapPin className="mx-auto h-8 w-8 text-[#747D76]" />
-              <p className="mt-2 text-sm font-semibold text-[#183D2B]">
+            <div className="rounded-card border border-dashed border-line bg-canvas/70 px-6 py-10 text-center">
+              <MapPin className="mx-auto h-8 w-8 text-ink-muted" />
+              <p className="mt-2 text-body font-semibold text-brand-strong">
                 {statusFilter === "archived"
                   ? "Nenhum talhão arquivado."
                   : "Nenhum talhão cadastrado ainda."}
               </p>
-              <p className="mt-1 text-xs text-[#747D76]">
+              <p className="mt-1 text-caption text-ink-muted">
                 {statusFilter === "archived"
                   ? "Talhões arquivados preservam o histórico de safras anteriores."
                   : "Comece cadastrando os talhões de café para acompanhar área, variedades e manejo."}
@@ -433,9 +426,9 @@ export function PropertyClient({
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-left text-body">
                 <thead>
-                  <tr className="border-b border-[#DCE4DE] text-xs font-semibold uppercase tracking-wide text-[#747D76]">
+                  <tr className="border-b border-line text-caption font-semibold uppercase tracking-wide text-ink-muted">
                     <th className="py-3 pr-4">Talhão</th>
                     <th className="py-3 pr-4">Área</th>
                     <th className="py-3 pr-4">Variedade</th>
@@ -445,38 +438,38 @@ export function PropertyClient({
                     <th className="py-3 text-right">Ações</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DCE4DE]/60">
+                <tbody className="divide-y divide-line/60">
                   {filteredPlots.map((plot) => {
                     const meta = PLOT_STATUS_META[plot.status];
                     return (
                       <tr
                         key={plot.id}
-                        className="hover:bg-[#F5F7F5]/80 transition-colors"
+                        className="hover:bg-canvas/80 transition-colors"
                       >
                         <td className="py-3.5 pr-4">
-                          <p className="font-semibold text-[#183D2B]">
+                          <p className="font-semibold text-brand-strong">
                             {plot.name}
                           </p>
                           {plot.planting_year && (
-                            <p className="text-xs text-[#747D76]">
+                            <p className="text-caption text-ink-muted">
                               Plantio: {plot.planting_year}
                             </p>
                           )}
                         </td>
-                        <td className="py-3.5 pr-4 font-mono font-semibold text-[#183D2B] tabular-nums">
+                        <td className="py-3.5 pr-4 font-mono font-semibold text-brand-strong tabular-nums">
                           {formatHectares(plot.area_hectares)}
                         </td>
-                        <td className="py-3.5 pr-4 text-[#14241B]">
+                        <td className="py-3.5 pr-4 text-ink">
                           {plot.coffee_variety || (
-                            <span className="text-[#747D76]">—</span>
+                            <span className="text-ink-muted">—</span>
                           )}
                         </td>
-                        <td className="py-3.5 pr-4 hidden md:table-cell font-mono text-xs text-[#14241B]">
+                        <td className="py-3.5 pr-4 hidden md:table-cell font-mono text-caption text-ink">
                           {plot.plant_quantity
                             ? `${formatNumber(plot.plant_quantity)} pés`
                             : "—"}
                         </td>
-                        <td className="py-3.5 pr-4 hidden lg:table-cell text-xs text-[#747D76]">
+                        <td className="py-3.5 pr-4 hidden lg:table-cell text-caption text-ink-muted">
                           {plot.cultivation_system || "—"}
                         </td>
                         <td className="py-3.5 pr-4">
@@ -519,9 +512,9 @@ export function PropertyClient({
                                   {archivingId === plot.id ? (
                                     <Loader2 className="h-4 w-4 animate-spin" />
                                   ) : plot.status === "archived" ? (
-                                    <ArchiveRestore className="h-4 w-4 text-[#287A4B]" />
+                                    <ArchiveRestore className="h-4 w-4 text-brand" />
                                   ) : (
-                                    <Archive className="h-4 w-4 text-[#747D76]" />
+                                    <Archive className="h-4 w-4 text-ink-muted" />
                                   )}
                                 </Button>
                               </>
@@ -855,57 +848,57 @@ export function PropertyClient({
                   Ficha técnica do talhão na propriedade {farm.name}
                 </DialogDescription>
               </DialogHeader>
-              <div className="grid gap-3 sm:grid-cols-2 text-sm">
-                <div className="rounded-lg bg-[#F5F7F5] p-3">
-                  <p className="text-xs text-[#747D76]">Área</p>
-                  <p className="font-mono font-bold text-[#183D2B] mt-0.5">
+              <div className="grid gap-3 sm:grid-cols-2 text-body">
+                <div className="rounded-lg bg-canvas p-3">
+                  <p className="text-caption text-ink-muted">Área</p>
+                  <p className="font-mono font-bold text-brand-strong mt-0.5">
                     {formatHectares(viewingPlot.area_hectares)}
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#F5F7F5] p-3">
-                  <p className="text-xs text-[#747D76]">Situação</p>
+                <div className="rounded-lg bg-canvas p-3">
+                  <p className="text-caption text-ink-muted">Situação</p>
                   <div className="mt-1">
                     <Badge variant={PLOT_STATUS_META[viewingPlot.status].variant}>
                       {PLOT_STATUS_META[viewingPlot.status].label}
                     </Badge>
                   </div>
                 </div>
-                <div className="rounded-lg bg-[#F5F7F5] p-3">
-                  <p className="text-xs text-[#747D76]">Variedade de café</p>
-                  <p className="font-medium text-[#14241B] mt-0.5">
+                <div className="rounded-lg bg-canvas p-3">
+                  <p className="text-caption text-ink-muted">Variedade de café</p>
+                  <p className="font-medium text-ink mt-0.5">
                     {viewingPlot.coffee_variety || "Não informada"}
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#F5F7F5] p-3">
-                  <p className="text-xs text-[#747D76]">Quantidade de plantas</p>
-                  <p className="font-mono font-medium text-[#14241B] mt-0.5">
+                <div className="rounded-lg bg-canvas p-3">
+                  <p className="text-caption text-ink-muted">Quantidade de plantas</p>
+                  <p className="font-mono font-medium text-ink mt-0.5">
                     {viewingPlot.plant_quantity
                       ? `${formatNumber(viewingPlot.plant_quantity)} pés`
                       : "Não informada"}
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#F5F7F5] p-3">
-                  <p className="text-xs text-[#747D76]">Espaçamento</p>
-                  <p className="font-medium text-[#14241B] mt-0.5">
+                <div className="rounded-lg bg-canvas p-3">
+                  <p className="text-caption text-ink-muted">Espaçamento</p>
+                  <p className="font-medium text-ink mt-0.5">
                     {viewingPlot.spacing || "Não informado"}
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#F5F7F5] p-3">
-                  <p className="text-xs text-[#747D76]">Ano de plantio</p>
-                  <p className="font-mono font-medium text-[#14241B] mt-0.5">
+                <div className="rounded-lg bg-canvas p-3">
+                  <p className="text-caption text-ink-muted">Ano de plantio</p>
+                  <p className="font-mono font-medium text-ink mt-0.5">
                     {viewingPlot.planting_year || "Não informado"}
                   </p>
                 </div>
-                <div className="sm:col-span-2 rounded-lg bg-[#F5F7F5] p-3">
-                  <p className="text-xs text-[#747D76]">Sistema de cultivo</p>
-                  <p className="font-medium text-[#14241B] mt-0.5">
+                <div className="sm:col-span-2 rounded-lg bg-canvas p-3">
+                  <p className="text-caption text-ink-muted">Sistema de cultivo</p>
+                  <p className="font-medium text-ink mt-0.5">
                     {viewingPlot.cultivation_system || "Não informado"}
                   </p>
                 </div>
                 {viewingPlot.notes && (
-                  <div className="sm:col-span-2 rounded-lg bg-[#F5F7F5] p-3">
-                    <p className="text-xs text-[#747D76]">Observações</p>
-                    <p className="text-[#14241B] mt-0.5 whitespace-pre-wrap">
+                  <div className="sm:col-span-2 rounded-lg bg-canvas p-3">
+                    <p className="text-caption text-ink-muted">Observações</p>
+                    <p className="text-ink mt-0.5 whitespace-pre-wrap">
                       {viewingPlot.notes}
                     </p>
                   </div>

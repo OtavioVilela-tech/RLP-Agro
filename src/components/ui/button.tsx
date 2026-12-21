@@ -3,29 +3,28 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
+/**
+ * Botão. Altura padrão de 48px (alvo de toque para uso no campo).
+ * Uma ação principal (variant "default") por tela.
+ */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#287A4B] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer [&_svg]:size-5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default:
-          "bg-[#287A4B] text-white shadow-xs hover:bg-[#183D2B]",
-        dark:
-          "bg-[#183D2B] text-white shadow-xs hover:bg-[#122F21]",
+        default: "bg-brand text-on-brand shadow-card hover:bg-brand-strong",
+        dark: "bg-nav text-white shadow-card hover:bg-nav-raised",
         outline:
-          "border border-[#DCE4DE] bg-white text-[#183D2B] hover:bg-[#E8F2EA] hover:border-[#287A4B]/30",
-        secondary:
-          "bg-[#E8F2EA] text-[#183D2B] hover:bg-[#d8ebdc]",
-        ghost:
-          "text-[#183D2B] hover:bg-[#E8F2EA]",
-        destructive:
-          "bg-red-600 text-white hover:bg-red-700",
+          "border border-line-strong bg-surface text-brand-strong hover:bg-brand-soft",
+        secondary: "bg-brand-soft text-brand-strong hover:bg-brand-soft/70",
+        ghost: "text-brand-strong hover:bg-brand-soft",
+        destructive: "bg-loss text-on-loss hover:bg-loss-ink",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-11 rounded-lg px-6 text-base",
-        icon: "h-9 w-9",
+        default: "h-touch px-5 text-body",
+        sm: "h-10 px-3.5 text-caption [&_svg]:size-4",
+        lg: "h-touch-lg px-6 text-title",
+        icon: "size-touch",
       },
     },
     defaultVariants: {

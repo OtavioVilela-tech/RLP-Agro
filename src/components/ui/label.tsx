@@ -8,7 +8,7 @@ const Label = React.forwardRef<
   <label
     ref={ref}
     className={cn(
-      "text-sm font-medium leading-none text-[#183D2B] peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+      "text-body font-semibold leading-tight text-ink peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
       className
     )}
     {...props}

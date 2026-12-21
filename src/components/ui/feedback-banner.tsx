@@ -13,28 +13,24 @@ export function FeedbackBanner({
   if (!message) return null;
 
   const styles = {
-    success: "bg-[#E8F2EA] border-[#287A4B]/30 text-[#183D2B]",
-    error: "bg-red-50 border-red-200 text-red-800",
-    info: "bg-amber-50 border-amber-200 text-amber-900",
+    success: "bg-profit-bg border-profit/30 text-profit-ink",
+    error: "bg-loss-bg border-loss/30 text-loss-ink",
+    info: "bg-warn-bg border-warn/30 text-warn-ink",
   }[type];
 
   const Icon =
-    type === "success"
-      ? CheckCircle2
-      : type === "error"
-      ? AlertCircle
-      : Info;
+    type === "success" ? CheckCircle2 : type === "error" ? AlertCircle : Info;
 
   return (
     <div
       role={type === "error" ? "alert" : "status"}
       className={cn(
-        "flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium",
+        "flex items-start gap-2.5 rounded-card border px-4 py-3 text-body font-medium",
         styles,
         className
       )}
     >
-      <Icon className="h-4 w-4 shrink-0 mt-0.5" />
+      <Icon className="size-5 shrink-0 mt-0.5" aria-hidden />
       <span>{message}</span>
     </div>
   );

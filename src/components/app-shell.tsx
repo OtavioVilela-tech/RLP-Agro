@@ -84,7 +84,7 @@ export function AppShell({
   }
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#183D2B] text-white">
+    <div className="flex h-full flex-col bg-nav text-white">
       {/* Brand header */}
       <div className="flex items-center justify-between px-5 py-5 border-b border-white/10">
         <Link href="/dashboard" onClick={() => setMobileOpen(false)}>
@@ -93,7 +93,7 @@ export function AppShell({
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
-          className="lg:hidden rounded-lg p-1.5 text-white/80 hover:bg-white/10 cursor-pointer"
+          className="lg:hidden inline-flex size-touch items-center justify-center rounded-control text-white/80 hover:bg-white/10 cursor-pointer"
           aria-label="Fechar menu"
         >
           <X className="h-5 w-5" />
@@ -106,17 +106,17 @@ export function AppShell({
           type="button"
           onClick={() => setFarmMenuOpen((v) => !v)}
           disabled={switching}
-          className="w-full flex items-center justify-between gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 px-3 py-2.5 text-left transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between gap-2 rounded-card bg-white/10 hover:bg-white/15 border border-white/10 px-3 py-2.5 text-left transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#287A4B] text-white">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
               <Building2 className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-white">
+              <p className="truncate text-body font-semibold text-white">
                 {activeFarm.name}
               </p>
-              <p className="truncate text-[11px] text-[#E8F2EA]/75">
+              <p className="truncate text-caption text-nav-muted">
                 {activeFarm.city && activeFarm.state
                   ? `${activeFarm.city}/${activeFarm.state}`
                   : ROLE_LABELS[role]}
@@ -132,8 +132,8 @@ export function AppShell({
         </button>
 
         {farmMenuOpen && (
-          <div className="mt-1.5 rounded-xl border border-white/15 bg-[#122F21] p-1.5 shadow-lg">
-            <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#E8F2EA]/60">
+          <div className="mt-1.5 rounded-card border border-white/15 bg-nav-raised p-1.5 shadow-lg">
+            <p className="px-2.5 py-1 text-caption font-semibold uppercase tracking-wider text-nav-muted">
               Propriedades vinculadas
             </p>
             <div className="space-y-0.5 max-h-48 overflow-y-auto">
@@ -143,14 +143,14 @@ export function AppShell({
                   type="button"
                   onClick={() => handleSwitchFarm(item.farm.id)}
                   className={cn(
-                    "w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs transition-colors cursor-pointer",
+                    "w-full flex min-h-touch items-center justify-between rounded-control px-3 py-2 text-left text-body transition-colors cursor-pointer",
                     item.farm.id === activeFarm.id
-                      ? "bg-[#287A4B] text-white font-semibold"
+                      ? "bg-brand text-white font-semibold"
                       : "text-white/85 hover:bg-white/10"
                   )}
                 >
                   <span className="truncate">{item.farm.name}</span>
-                  <span className="ml-2 shrink-0 text-[10px] opacity-75">
+                  <span className="ml-2 shrink-0 text-caption opacity-75">
                     {ROLE_LABELS[item.role]}
                   </span>
                 </button>
@@ -163,9 +163,9 @@ export function AppShell({
                   setFarmMenuOpen(false);
                   setMobileOpen(false);
                 }}
-                className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-[#E8F2EA] hover:bg-white/10"
+                className="flex min-h-touch items-center gap-2 rounded-control px-3 py-2 text-body font-medium text-nav-muted hover:bg-white/10"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="size-4" />
                 Cadastrar nova propriedade
               </Link>
             </div>
@@ -185,19 +185,19 @@ export function AppShell({
               href={item.href}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                "group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                "group flex min-h-touch items-center justify-between rounded-control px-3 py-2.5 text-body font-medium transition-colors",
                 isActive
-                  ? "bg-[#287A4B] text-white shadow-xs"
-                  : "text-[#E8F2EA]/85 hover:bg-white/10 hover:text-white"
+                  ? "bg-brand text-white shadow-xs"
+                  : "text-nav-muted hover:bg-white/10 hover:text-white"
               )}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <Icon
                   className={cn(
-                    "h-4 w-4 shrink-0",
+                    "size-5 shrink-0",
                     isActive
                       ? "text-white"
-                      : "text-[#E8F2EA]/70 group-hover:text-white"
+                      : "text-nav-muted group-hover:text-white"
                   )}
                 />
                 <span className="truncate">{item.label}</span>
@@ -205,10 +205,10 @@ export function AppShell({
               {item.phaseBadge && (
                 <span
                   className={cn(
-                    "ml-2 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium",
+                    "ml-2 shrink-0 rounded-full px-2 py-0.5 text-caption font-medium",
                     isActive
                       ? "bg-white/20 text-white"
-                      : "bg-white/10 text-[#E8F2EA]/70"
+                      : "bg-white/10 text-nav-muted"
                   )}
                 >
                   {item.phaseBadge}
@@ -223,10 +223,10 @@ export function AppShell({
       <div className="border-t border-white/10 p-4">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-white">
+            <p className="truncate text-body font-semibold text-white">
               {profile.full_name}
             </p>
-            <p className="truncate text-xs text-[#E8F2EA]/70">
+            <p className="truncate text-caption text-nav-muted">
               {ROLE_LABELS[role]} • {profile.email}
             </p>
           </div>
@@ -234,9 +234,10 @@ export function AppShell({
             <button
               type="submit"
               title="Sair da conta"
-              className="rounded-lg p-2 text-white/75 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+              aria-label="Sair da conta"
+              className="inline-flex size-touch items-center justify-center rounded-control text-white/75 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
-              <LogOut className="h-4 w-4" />
+              <LogOut className="size-5" />
             </button>
           </form>
         </div>
@@ -245,7 +246,7 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F5F7F5]">
+    <div className="min-h-screen flex bg-canvas">
       {/* Fixed desktop sidebar */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-72 lg:flex-col">
         {sidebarContent}
@@ -255,7 +256,7 @@ export function AppShell({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#183D2B]/50 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
           />
           <div className="relative z-10 w-72 max-w-[85vw] h-full shadow-2xl">
@@ -267,32 +268,32 @@ export function AppShell({
       {/* Main area */}
       <div className="flex flex-1 flex-col lg:pl-72 min-w-0">
         {/* Mobile top bar */}
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[#DCE4DE] bg-white px-4 py-3 lg:hidden">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-surface px-4 py-3 lg:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="rounded-lg p-2 text-[#183D2B] hover:bg-[#E8F2EA] cursor-pointer"
+            className="inline-flex size-touch items-center justify-center rounded-control text-brand-strong hover:bg-brand-soft cursor-pointer"
             aria-label="Abrir menu"
           >
-            <Menu className="h-5 w-5" />
+            <Menu className="size-6" />
           </button>
           <div className="flex items-center gap-2 min-w-0">
-            <span className="truncate text-sm font-bold text-[#183D2B]">
+            <span className="truncate text-body font-bold text-brand-strong">
               {activeFarm.name}
             </span>
           </div>
-          <span className="rounded-full bg-[#E8F2EA] px-2.5 py-0.5 text-[11px] font-semibold text-[#183D2B]">
+          <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-caption font-semibold text-brand-strong">
             {ROLE_LABELS[role]}
           </span>
         </header>
 
         {/* Desktop subtle top context bar */}
-        <header className="hidden lg:flex items-center justify-between border-b border-[#DCE4DE] bg-white/80 backdrop-blur-xs px-8 py-3.5">
-          <div className="flex items-center gap-2 text-xs text-[#747D76]">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#287A4B]" />
+        <header className="hidden lg:flex items-center justify-between border-b border-line bg-white/80 backdrop-blur-xs px-8 py-3.5">
+          <div className="flex items-center gap-2 text-caption text-ink-muted">
+            <span className="inline-block h-2 w-2 rounded-full bg-brand" />
             <span>
               Propriedade ativa:{" "}
-              <strong className="font-semibold text-[#183D2B]">
+              <strong className="font-semibold text-brand-strong">
                 {activeFarm.name}
               </strong>
             </span>
@@ -303,11 +304,11 @@ export function AppShell({
               </span>
             )}
           </div>
-          <div className="flex items-center gap-3 text-xs text-[#747D76]">
-            <span className="rounded-full bg-[#E8F2EA] px-2.5 py-1 font-semibold text-[#183D2B]">
+          <div className="flex items-center gap-3 text-caption text-ink-muted">
+            <span className="rounded-full bg-brand-soft px-2.5 py-1 font-semibold text-brand-strong">
               Perfil: {ROLE_LABELS[role]}
             </span>
-            <span className="rounded-full bg-[#F6F1EB] px-2.5 py-1 font-medium text-[#6B4423]">
+            <span className="rounded-full bg-coffee-soft px-2.5 py-1 font-medium text-coffee">
               Cafeicultura
             </span>
           </div>

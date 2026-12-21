@@ -16,10 +16,19 @@ export interface PlotChartDatum {
   variety: string;
 }
 
-export function PlotAreaChart({ data }: { data: PlotChartDatum[] }) {
+/** Área por talhão, uma série só (chart-1). `area` já vem na unidade de `unitLabel`. */
+export function PlotAreaChart({
+  data,
+  unitLabel = "ha",
+}: {
+  data: PlotChartDatum[];
+  unitLabel?: string;
+}) {
+  const fmt = (n: number) =>
+    new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 }).format(n);
   if (data.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-xl border border-dashed border-[#DCE4DE] bg-[#F5F7F5]/60 text-sm text-[#747D76]">
+      <div className="flex h-64 items-center justify-center rounded-card border border-dashed border-line bg-canvas/60 text-body text-ink-muted">
         Cadastre talhões em Minha propriedade para visualizar a distribuição de áreas.
       </div>
     );
@@ -32,32 +41,32 @@ export function PlotAreaChart({ data }: { data: PlotChartDatum[] }) {
           data={data}
           margin={{ top: 10, right: 16, left: -12, bottom: 4 }}
         >
-          <CartesianGrid strokeDasharray="3 3" stroke="#DCE4DE" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
           <XAxis
             dataKey="name"
-            tick={{ fill: "#747D76", fontSize: 12 }}
-            axisLine={{ stroke: "#DCE4DE" }}
+            tick={{ fill: "var(--ink-muted)", fontSize: 14 }}
+            axisLine={{ stroke: "var(--line)" }}
             tickLine={false}
           />
           <YAxis
-            tick={{ fill: "#747D76", fontSize: 12 }}
+            tick={{ fill: "var(--ink-muted)", fontSize: 14 }}
             axisLine={false}
             tickLine={false}
-            unit=" ha"
+            unit={` ${unitLabel}`}
           />
           <Tooltip
-            formatter={(value) => [`${Number(value).toFixed(2)} ha`, "Área"]}
+            formatter={(value) => [`${fmt(Number(value))} ${unitLabel}`, "Área"]}
             contentStyle={{
-              backgroundColor: "#FFFFFF",
-              borderColor: "#DCE4DE",
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--line)",
               borderRadius: "10px",
               fontSize: "12px",
             }}
           />
           <Bar
             dataKey="area"
-            fill="#287A4B"
-            radius={[6, 6, 0, 0]}
+            fill="var(--chart-1)"
+            radius={[4, 4, 0, 0]}
             maxBarSize={48}
           />
         </BarChart>
